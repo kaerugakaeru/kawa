@@ -1,0 +1,26 @@
+type token =
+    U_MINUS
+  | TRUE
+  | STAR
+  | SEMI
+  | RPAR
+  | PRINT
+  | PLUS
+  | MINUS
+  | MAIN
+  | LT
+  | LPAR
+  | LE
+  | INT of int
+  | IDENT of string
+  | FALSE
+  | EOF
+  | END
+  | DIV
+  | BEGIN
+val menhir_begin_marker : int
+val xv_program : Kawa.program
+val xv_list_instruction_ : Kawa.seq
+val xv_instruction : Kawa.instr
+val xv_expression : Kawa.expr
+val menhir_end_marker : int
