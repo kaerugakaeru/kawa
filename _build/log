@@ -1,0 +1,46 @@
+# dune build
+# OCAMLPARAM: unset
+# Shared cache: enabled-except-user-rules
+# Shared cache location: /Users/ndiayefahbine/.cache/dune/db
+# Workspace root:
+# "/Users/ndiayefahbine/Downloads/Universite\204\129/L3/Devoirs/Compilation/Projet_Kawa"
+# Auto-detected concurrency: 8
+# Dune context:
+#  { name = "default"
+#  ; kind = "default"
+#  ; profile = Dev
+#  ; merlin = true
+#  ; fdo_target_exe = None
+#  ; build_dir = In_build_dir "default"
+#  ; instrument_with = []
+#  }
+$ /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -config > /var/folders/x2/1z52064s10lf9n2qy6h5wwgm0000gn/T/dune_23b450_output
+$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamllex -q -o kawalexer.ml kawalexer.mll)
+$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamldep.opt -modules -impl interpreter.ml) > _build/default/.kawai.eobjs/dune__exe__Interpreter.impl.d
+$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamldep.opt -modules -impl kawalexer.ml) > _build/default/.kawai.eobjs/dune__exe__Kawalexer.impl.d
+$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -g -bin-annot -bin-annot-occurrences -I .kawai.eobjs/byte -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/byte/dune__exe__Kawalexer.cmo -c -impl kawalexer.ml)
+> File "kawalexer.mll", lines 16-17, characters 6-14:
+> Error: This expression has type 'a * 'b * 'c
+>        but an expression was expected of type
+>          string * Dune__exe.Kawaparser.token
+[2]
+$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -g -bin-annot -bin-annot-occurrences -I .kawai.eobjs/byte -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/byte/dune__exe__Interpreter.cmo -c -impl interpreter.ml)
+> File "interpreter.ml", line 20, characters 10-19:
+> 20 |   let rec eval_call f this args =
+>                ^^^^^^^^^
+> Warning 26 [unused-var]: unused variable eval_call.
+>
+> File "interpreter.ml", line 30, characters 8-13:
+> 30 |     and evalo e = match eval e with
+>              ^^^^^
+> Warning 26 [unused-var]: unused variable evalo.
+$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlopt.opt -g -I .kawai.eobjs/byte -I .kawai.eobjs/native -cmi-file .kawai.eobjs/byte/dune__exe__Interpreter.cmi -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/native/dune__exe__Interpreter.cmx -c -impl interpreter.ml)
+> File "interpreter.ml", line 20, characters 10-19:
+> 20 |   let rec eval_call f this args =
+>                ^^^^^^^^^
+> Warning 26 [unused-var]: unused variable eval_call.
+>
+> File "interpreter.ml", line 30, characters 8-13:
+> 30 |     and evalo e = match eval e with
+>              ^^^^^
+> Warning 26 [unused-var]: unused variable evalo.

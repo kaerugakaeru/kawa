@@ -1,26 +1,49 @@
 type token =
-    U_MINUS
+    WHILE
+  | U_MINUS
   | TRUE
+  | THIS
   | STAR
   | SEMI
   | RPAR
+  | RETURN
+  | REM
   | PRINT
   | PLUS
+  | OR
+  | NOT
+  | NEWC
+  | NEW
+  | NEQ
   | MINUS
   | MAIN
   | LT
   | LPAR
   | LE
   | INT of int
+  | IF
   | IDENT of string
+  | GT
+  | GE
   | FALSE
+  | EXPR
+  | EQ
   | EOF
   | END
+  | ELSE
+  | DOT
   | DIV
+  | COMMA
   | BEGIN
+  | ASSIGN
+  | AND
 val menhir_begin_marker : int
+val xv_separated_nonempty_list_COMMA_expression_ : Kawa.expr list
+val xv_separated_list_COMMA_expression_ : Kawa.expr list
 val xv_program : Kawa.program
+val xv_loption_separated_nonempty_list_COMMA_expression__ : Kawa.expr list
 val xv_list_instruction_ : Kawa.seq
 val xv_instruction : Kawa.instr
 val xv_expression : Kawa.expr
+val xv_binop : Kawa.binop
 val menhir_end_marker : int

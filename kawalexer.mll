@@ -12,7 +12,12 @@
     [ "print",    PRINT;
       "main",     MAIN;
       "true", TRUE;
-      "false", FALSE
+      "false", FALSE;
+      "not", NOT
+      "if", IF;
+      "else", ELSE;
+      "new", NEW;
+      "newc", NEWC;
     ]
 
   let keyword_or_ident s =
@@ -39,16 +44,27 @@ rule token = parse
   | "+" {PLUS}
   | "-" {MINUS}
   | "*" {STAR}
-  | "LE" {Le}
-  | "LT" {Lt}
-  | "LG" {Lg}
-  | "REM" {Rem}
   | "/" {DIV}
-  |";"  { SEMI }
+  | "%" {REM}
+
+  | "<=" {LE}
+  | "<" {LT}
+  | ">" {GT}
+  | ">=" {GE}
+  | "==" {EQ}
+  | "!=" {NEQ}
+
+  | "&&" {AND}
+  | "||" {OR}
+  | "=" {ASSIGN}
+
   | "("  { LPAR }
   | ")"  { RPAR }
   | "{"  { BEGIN }
   | "}"  { END }
+  | ";" { SEMI }
+  | "." { DOT }
+  | "," { COMMA }
 
   | _    { raise (Error ("unknown character : " ^ lexeme lexbuf)) }
   | eof  { EOF }

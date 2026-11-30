@@ -41,6 +41,21 @@ let exec_prog (p: program): unit =
           |Div -> (/)
           |_ -> assert false
         in VInt (binop (evali e1) (evali e2))
+      |Binop(Lt | Le | Gt | Ge | Eq | Neq as op, e1, e2) ->
+        let binop = match op with
+          |Lt -> (<)
+          |Le -> (<=)
+          |Gt -> (>)
+          |Ge -> (>=)
+          |Eq -> (==)
+          |Neq -> (!=)
+          | _ -> assert false
+      in VBool(binop (evalb e1) (evalb e2))
+      | Unop(Not as op, e) ->  
+        let unop = match op with
+          |Not -> (not)
+          | _ -> assert false
+      in VBool(unop (evalb e))
       | _ -> failwith "case not implemented in eval"
     in
   
