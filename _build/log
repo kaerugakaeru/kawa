@@ -14,36 +14,4 @@
 #  ; build_dir = In_build_dir "default"
 #  ; instrument_with = []
 #  }
-$ /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -config > /var/folders/x2/1z52064s10lf9n2qy6h5wwgm0000gn/T/dune_40c64d_output
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamllex -q -o kawalexer.ml kawalexer.mll)
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamldep.opt -modules -impl kawalexer.ml) > _build/default/.kawai.eobjs/dune__exe__Kawalexer.impl.d
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamldep.opt -modules -impl typechecker.ml) > _build/default/.kawai.eobjs/dune__exe__Typechecker.impl.d
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamldep.opt -modules -impl interpreter.ml) > _build/default/.kawai.eobjs/dune__exe__Interpreter.impl.d
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -g -bin-annot -bin-annot-occurrences -I .kawai.eobjs/byte -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/byte/dune__exe__Kawalexer.cmo -c -impl kawalexer.ml)
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -g -bin-annot -bin-annot-occurrences -I .kawai.eobjs/byte -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/byte/dune__exe__Interpreter.cmo -c -impl interpreter.ml)
-> File "interpreter.ml", line 29, characters 10-19:
-> 29 |   let rec eval_call f this args =
->                ^^^^^^^^^
-> Warning 26 [unused-var]: unused variable eval_call.
->
-> File "interpreter.ml", line 39, characters 8-13:
-> 39 |     and evalo e = match eval e with
->              ^^^^^
-> Warning 26 [unused-var]: unused variable evalo.
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -g -bin-annot -bin-annot-occurrences -I .kawai.eobjs/byte -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/byte/dune__exe__Typechecker.cmo -c -impl typechecker.ml)
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -g -bin-annot -bin-annot-occurrences -I .kawai.eobjs/byte -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/byte/dune__exe__Kawai.cmo -c -impl kawai.ml)
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlopt.opt -g -I .kawai.eobjs/byte -I .kawai.eobjs/native -cmi-file .kawai.eobjs/byte/dune__exe__Kawai.cmi -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/native/dune__exe__Kawai.cmx -c -impl kawai.ml)
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlopt.opt -g -I .kawai.eobjs/byte -I .kawai.eobjs/native -cmi-file .kawai.eobjs/byte/dune__exe__Typechecker.cmi -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/native/dune__exe__Typechecker.cmx -c -impl typechecker.ml)
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlopt.opt -g -I .kawai.eobjs/byte -I .kawai.eobjs/native -cmi-file .kawai.eobjs/byte/dune__exe__Kawalexer.cmi -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/native/dune__exe__Kawalexer.cmx -c -impl kawalexer.ml)
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlopt.opt -g -I .kawai.eobjs/byte -I .kawai.eobjs/native -cmi-file .kawai.eobjs/byte/dune__exe__Interpreter.cmi -no-alias-deps -opaque -open Dune__exe -o .kawai.eobjs/native/dune__exe__Interpreter.cmx -c -impl interpreter.ml)
-> File "interpreter.ml", line 29, characters 10-19:
-> 29 |   let rec eval_call f this args =
->                ^^^^^^^^^
-> Warning 26 [unused-var]: unused variable eval_call.
->
-> File "interpreter.ml", line 39, characters 8-13:
-> 39 |     and evalo e = match eval e with
->              ^^^^^
-> Warning 26 [unused-var]: unused variable evalo.
-$ (cd _build/default && /Users/ndiayefahbine/.opam/default/bin/ocamlopt.opt -g -o kawai.exe .kawai.eobjs/native/dune__exe.cmx .kawai.eobjs/native/dune__exe__Kawa.cmx .kawai.eobjs/native/dune__exe__Interpreter.cmx .kawai.eobjs/native/dune__exe__Kawaparser.cmx .kawai.eobjs/native/dune__exe__Kawalexer.cmx .kawai.eobjs/native/dune__exe__Typechecker.cmx .kawai.eobjs/native/dune__exe__Kawai.cmx)
-# Promoting "_build/default/kawai.exe" to "kawai.exe"
+$ /Users/ndiayefahbine/.opam/default/bin/ocamlc.opt -config > /var/folders/x2/1z52064s10lf9n2qy6h5wwgm0000gn/T/dune_84d6b4_output
