@@ -15,7 +15,7 @@ let () =
   try
     let prog = Kawaparser.program Kawalexer.token lb in
     close_in c;
-    (* Typechecker.typecheck_prog prog; *)
+    Typechecker.typecheck_prog prog;
     Interpreter.exec_prog prog;
     exit 0
   with
@@ -26,6 +26,9 @@ let () =
   | Kawaparser.Error ->
      report (lexeme_start_p lb, lexeme_end_p lb);
      eprintf "syntax error@.";
+     exit 1
+  | Typechecker.Error s ->
+     eprintf "type error: %s@." s;
      exit 1
   | Interpreter.Error s ->
      eprintf "interpreter error: %s@." s;

@@ -1,8 +1,11 @@
 type token =
     WHILE
-  | U_MINUS
+  | VAR
+  | TVOID
   | TRUE
+  | TINT
   | THIS
+  | TBOOL
   | STAR
   | SEMI
   | RPAR
@@ -12,7 +15,6 @@ type token =
   | PLUS
   | OR
   | NOT
-  | NEWC
   | NEW
   | NEQ
   | MINUS
@@ -26,7 +28,6 @@ type token =
   | GT
   | GE
   | FALSE
-  | EXPR
   | EQ
   | EOF
   | END
@@ -38,10 +39,13 @@ type token =
   | ASSIGN
   | AND
 val menhir_begin_marker : int
+val xv_var_decl : string * Kawa.typ
+val xv_typ : Kawa.typ
 val xv_separated_nonempty_list_COMMA_expression_ : Kawa.expr list
 val xv_separated_list_COMMA_expression_ : Kawa.expr list
 val xv_program : Kawa.program
 val xv_loption_separated_nonempty_list_COMMA_expression__ : Kawa.expr list
+val xv_list_var_decl_ : (string * Kawa.typ) list
 val xv_list_instruction_ : Kawa.seq
 val xv_instruction : Kawa.instr
 val xv_expression : Kawa.expr

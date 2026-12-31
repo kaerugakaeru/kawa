@@ -3,9 +3,12 @@
 
 type token = 
   | WHILE
-  | U_MINUS
+  | VAR
+  | TVOID
   | TRUE
+  | TINT
   | THIS
+  | TBOOL
   | STAR
   | SEMI
   | RPAR
@@ -15,7 +18,6 @@ type token =
   | PLUS
   | OR
   | NOT
-  | NEWC
   | NEW
   | NEQ
   | MINUS
@@ -29,7 +31,6 @@ type token =
   | GT
   | GE
   | FALSE
-  | EXPR
   | EQ
   | EOF
   | END
